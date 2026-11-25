@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Beras Domba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #06321d;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: #111827;
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 640px;
+      background-color: #f9fafb;
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+    }
+
+    /* ================= PANEL KIRI ================= */
+    .left-panel {
+      position: relative;
+      background-color: #163824;
+      background-image: url('bg-beras-domba.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-top-left-radius: 14px;
+      border-bottom-left-radius: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .left-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 42, 26, 0.16) 0%,
+        rgba(15, 42, 26, 0.18) 38%,
+        rgba(10, 36, 21, 0.64) 74%,
+        rgba(8, 30, 17, 0.86) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .left-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background-color: #ffffff;
+      border: 1.5px solid #d5c39c;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .hero-block {
+      margin-top: auto;
+      margin-bottom: 118px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(146, 108, 22, 0.88);
+      color: #f6df8e;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-heading {
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-quote {
+      font-size: 13px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 425px;
+    }
+
+    .left-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .left-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .left-footer-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .left-footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* ================= PANEL KANAN ================= */
+    .right-panel {
+      background-color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 56px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .login-header {
+      margin-bottom: 26px;
+    }
+
+    .login-title {
+      font-size: 23px;
+      font-weight: 700;
+      color: #18221d;
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .login-subtitle {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .forgot-password {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #9e7520;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-password:hover {
+      color: #7c5b16;
+      text-decoration: underline;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      height: 42px;
+      background-color: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 0 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-wrapper:focus-within {
+      background-color: #ffffff;
+      border-color: #07361f;
+      box-shadow: 0 0 0 3px rgba(7, 54, 31, 0.1);
+    }
+
+    .input-prefix-icon {
+      display: flex;
+      align-items: center;
+      color: #4b5563;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .input-control {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      color: #111827;
+      outline: none;
+    }
+
+    .input-control::placeholder {
+      color: #9ca3af;
+    }
+
+    .eye-toggle-btn {
+      background: none;
+      border: none;
+      color: #374151;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      margin-left: 6px;
+    }
+
+    .eye-toggle-btn:hover {
+      color: #111827;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-input {
+      width: 14px;
+      height: 14px;
+      accent-color: #07361f;
+      cursor: pointer;
+      border: 1px solid #9ca3af;
+      border-radius: 3px;
+    }
+
+    .checkbox-label {
+      font-size: 12px;
+      color: #4b5563;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 42px;
+      background-color: #07361f;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #052616;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.995);
+    }
+
+    .support-area {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    .support-prompt {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .support-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0c472b;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .support-cta:hover {
+      color: #07361f;
+      text-decoration: underline;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 920px) {
+      body {
+        padding: 16px;
+      }
+
+      .login-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+
+      .left-panel {
+        border-radius: 14px 14px 0 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        border-bottom: none;
+        padding: 32px 28px;
+      }
+
+      .hero-block {
+        margin-top: 40px;
+        margin-bottom: 36px;
+      }
+
+      .hero-heading {
+        font-size: 25px;
+      }
+
+      .right-panel {
+        padding: 36px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <!-- PANEL KIRI -->
+    <section class="left-panel">
+      <div class="left-content">
+        <div class="brand-bar">
+          <div class="brand-icon">
+            <img
+              src="logo.jpeg"
+              alt="Logo Beras Domba"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg style="display:none;" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 21 76 A 38 38 0 1 1 79 76" stroke="#757D73" stroke-width="2.1" stroke-linecap="round" />
+              <path d="M 43 87 C 33 76, 27 62, 26 44" stroke="#4D6C4E" stroke-width="2" stroke-linecap="round" />
+              <path d="M 37 79 C 28 73, 22 65, 20 56 C 24 61, 30 68, 37 79 Z" fill="#5D7D5E" />
+              <path d="M 33 69 C 25 62, 21 53, 21 44 C 25 50, 29 58, 33 69 Z" fill="#466547" />
+              <path d="M 39 74 C 35 64, 33 55, 34 46 C 37 53, 38 63, 39 74 Z" fill="#6E8D6E" />
+              <path d="M 42.5 87 L 45.5 49 L 54.5 49 L 53.5 87 Z" fill="#C4A670" />
+              <path d="M 37.5 32 L 62.5 32 L 55.8 48.5 C 54 52.2, 46 52.2, 44.2 48.5 Z" fill="#1E3A21" />
+              <path d="M 36.5 32.5 C 34.5 25.5, 39.5 20.5, 44.8 22.5 C 46.8 18.5, 53.2 18.5, 55.2 22.5 C 60.5 20.5, 65.5 25.5, 63.5 32.5 Z" fill="#F6F2E5" stroke="#B8A074" stroke-width="1.5" />
+            </svg>
+          </div>
+          <span class="brand-text">Beras Domba</span>
+        </div>
+
+        <div class="hero-block">
+          <span class="badge">AGRARIAN ENTERPRISE PORTAL</span>
+          <h1 class="hero-heading">
+            Digitalisasi Pertanian<br />
+            Menuju Kedaulatan Pangan
+          </h1>
+          <p class="hero-quote">
+            "Sistem manajemen terpadu yang memberdayakan ribuan petani lokal melalui teknologi presisi, transparansi rantai pasok, dan analitik data real-time."
+          </p>
+        </div>
+
+        <footer class="left-footer">
+          <span>&copy; 2024 PT Beras Domba Indonesia Utama</span>
+          <div class="left-footer-links">
+            <a href="beras-domba/index.html">&larr; Kembali ke Beranda</a>
+            <a href="#">Bantuan</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- PANEL KANAN -->
+    <section class="right-panel">
+      <div class="login-box">
+        <header class="login-header">
+          <h2 class="login-title">Masuk ke Admin Portal</h2>
+          <p class="login-subtitle">Sistem Manajemen Terpadu Beras Domba</p>
+        </header>
+
+        <form id="loginForm" action="admin.html" method="GET">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="username" class="field-label">Email atau Nomor WhatsApp</label>
+            </div>
+            <div class="input-wrapper">
+              <span class="input-prefix-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                class="input-control"
+                placeholder="Username/Email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="password" class="field-label">Kata Sandi</label>
+              <a href="#" class="forgot-password">Lupa kata sandi?</a>
+            </div>
+            <div class="input-wrapper">
+              <span class="input-prefix-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="input-control"
+                placeholder="••••••••••••"
+                required
+              />
+              <button
+                type="button"
+                class="eye-toggle-btn"
+                id="togglePassword"
+                aria-label="Tampilkan atau sembunyikan kata sandi"
+              >
+                <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="remember" name="remember" class="checkbox-input" />
+            <label for="remember" class="checkbox-label">Ingat saya di perangkat ini</label>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            <span>Masuk</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="support-area">
+          <p class="support-prompt">Petugas lapangan atau admin daerah mengalami kendala akses?</p>
+          <a href="#" class="support-cta">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+            <span>Hubungi Tim Dukungan IT Beras Domba</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+
+      eyeIcon.innerHTML = isPassword
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username && password) {
+        sessionStorage.setItem('berasDombaUser', username);
+        window.location.href = 'admin.html';
+      }
+    });
+  </script>
+</body>
+</html>

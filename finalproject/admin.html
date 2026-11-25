@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beras Domba - Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #FAFAFA;
+      color: #18221D;
+      min-height: 100vh;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 235px;
+      background-color: #F2F4F2;
+      border-right: 1px solid #E6EAE7;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 22px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 2px 10px 24px 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1px solid #D5DFD8;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: 50% 30%;
+      transform: scale(1.45) translateY(1.5px);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #143E29;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: #2E3833;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #E7ECE8;
+    }
+
+    .nav-item.active {
+      color: #14201A;
+      font-weight: 600;
+    }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      height: 66px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #FAFAFA;
+    }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #143E29;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: #2E3833;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #2E3833;
+    }
+
+    .user-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1px solid #D5DFD8;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: 50% 30%;
+      transform: scale(1.45) translateY(1.2px);
+    }
+
+    /* Content Area */
+    .content {
+      padding: 8px 32px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .kpi-card {
+      background-color: #F3F4F3;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .kpi-info {
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #5A6560;
+      line-height: 1.35;
+    }
+
+    .kpi-value-wrap {
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: #14201A;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5A6560;
+      margin-left: 3px;
+    }
+
+    .kpi-subunit {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5A6560;
+      margin-top: 2px;
+    }
+
+    .kpi-meta {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #14532D;
+      line-height: 1.35;
+    }
+
+    .kpi-meta.gold {
+      color: #8C6214;
+    }
+
+    .kpi-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bg-mint {
+      background-color: #BCE3CC;
+      color: #12452B;
+    }
+
+    .bg-cream {
+      background-color: #F6DFB5;
+      color: #8C5E14;
+    }
+
+    .bg-forest {
+      background-color: #12452B;
+      color: #FFFFFF;
+    }
+
+    .bg-amber {
+      background-color: #F9CE69;
+      color: #5C4008;
+    }
+
+    /* Table Card */
+    .table-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #EEF0EE;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 310px;
+      max-width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #4B5563;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      background-color: #F5F6F5;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1F2937;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #8C9690;
+    }
+
+    .search-input:focus {
+      border-color: #C3D8C8;
+      background-color: #FFFFFF;
+    }
+
+    .select-control {
+      padding: 10px 32px 10px 16px;
+      background-color: #F5F6F5;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1F2937;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    .select-warehouse {
+      width: 175px;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: #12452B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #0E3622;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: #FFFFFF;
+      color: #1F2937;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #F5F6F5;
+    }
+
+    /* Data Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead tr {
+      background-color: #F1F3F2;
+    }
+
+    th {
+      padding: 13px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #374151;
+      line-height: 1.35;
+    }
+
+    th:first-child {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    th:last-child {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #F1F3F2;
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #FAFBFB;
+    }
+
+    td {
+      padding: 16px;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    .commodity-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .commodity-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-green {
+      background-color: #C6E7D4;
+      color: #12452B;
+    }
+
+    .icon-yellow {
+      background-color: #F7E0A3;
+      color: #7A520B;
+    }
+
+    .icon-orange {
+      background-color: #F8D8B0;
+      color: #7A4912;
+    }
+
+    .commodity-name {
+      font-weight: 600;
+      color: #18221D;
+      line-height: 1.35;
+    }
+
+    .warehouse-text {
+      color: #4B5563;
+      line-height: 1.35;
+    }
+
+    .badge-category {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: #EDF2EF;
+      color: #14452C;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .stock-amount {
+      font-weight: 700;
+      color: #18221D;
+      line-height: 1.35;
+    }
+
+    .movement-cell {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .move-in {
+      color: #15803D;
+    }
+
+    .move-sep {
+      color: #9CA3AF;
+      margin: 0 4px;
+    }
+
+    .move-out {
+      color: #DC2626;
+    }
+
+    .badge-grade-a {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: #12452B;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .badge-grade-b {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: #E6E9E7;
+      color: #2E3833;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .action-cell {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .action-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .row-btn {
+      background: none;
+      border: none;
+      color: #2E3833;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease;
+    }
+
+    .row-btn.edit:hover {
+      color: #12452B;
+    }
+
+    .row-btn.delete:hover {
+      color: #DC2626;
+    }
+
+    /* Pagination */
+    .pagination-footer {
+      margin-top: 20px;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .pagination-info {
+      color: #6B7280;
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-btn {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: none;
+      background-color: #F4F5F4;
+      color: #1F2937;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .page-btn:hover:not(.disabled):not(.active) {
+      background-color: #E7EAE8;
+    }
+
+    .page-btn.disabled {
+      color: #9CA3AF;
+      cursor: not-allowed;
+    }
+
+    .page-btn.num {
+      width: 32px;
+      padding: 0;
+    }
+
+    .page-btn.active {
+      background-color: #12452B;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #E6EAE7;
+      }
+
+      .topbar,
+      .content {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <img src="logo.jpeg" alt="Logo Beras Domba" />
+      </div>
+      <span class="brand-name">Beras Domba</span>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="admin.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="manajemen-stok.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="4" rx="1"/>
+          <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/>
+          <path d="M10 12h4"/>
+        </svg>
+        <span>Manajemen Stok</span>
+      </a>
+
+      <a href="data-petani.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Data Petani</span>
+      </a>
+
+      <a href="pembukuan.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          <path d="M9 7h6"/>
+        </svg>
+        <span>Pembukuan</span>
+      </a>
+
+      <a href="laporan.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Laporan</span>
+      </a>
+      <a href="beras-domba/index.html" class="nav-item" onclick="sessionStorage.removeItem('berasDombaUser')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 17l5-5-5-5"/>
+          <path d="M15 12H3"/>
+          <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+        </svg>
+        <span>Keluar</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Top Header -->
+    <header class="topbar">
+      <h1 class="page-title">Admin Portal</h1>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" aria-label="Notifikasi">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+        </button>
+
+        <div class="user-profile">
+          <span class="user-name">Budi Tani</span>
+          <div class="user-avatar">
+            <img src="logo.jpeg" alt="Profil Budi Tani" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Body -->
+    <main class="content">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid">
+        <!-- Card 1 -->
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <div class="kpi-label">TOTAL INVENTARIS</div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-value">142,500</span><span class="kpi-unit">Ton</span>
+              <div class="kpi-subunit">/ Pcs</div>
+            </div>
+            <div class="kpi-meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+              <span>+4.2% dari bulan lalu</span>
+            </div>
+          </div>
+          <div class="kpi-icon-box bg-mint">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="4" rx="1"/>
+              <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/>
+              <path d="M10 12h4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <div class="kpi-label">GUDANG AKTIF</div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-value">8</span><span class="kpi-unit">Lokasi</span>
+            </div>
+            <div class="kpi-meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+                <circle cx="12" cy="12" r="2"/>
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+              </svg>
+              <span>Pusat &amp; Cabang<br/>Terhubung</span>
+            </div>
+          </div>
+          <div class="kpi-icon-box bg-cream">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <div class="kpi-label">STOK MASUK (HARI<br/>INI)</div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-value">1,240</span><span class="kpi-unit">Ton</span>
+            </div>
+            <div class="kpi-meta">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>3 Pengiriman Masuk</span>
+            </div>
+          </div>
+          <div class="kpi-icon-box bg-forest">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 17h4V5H2v12h3"/>
+              <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"/>
+              <circle cx="7.5" cy="17.5" r="2.5"/>
+              <circle cx="17.5" cy="17.5" r="2.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="kpi-card">
+          <div class="kpi-info">
+            <div class="kpi-label">STATUS KUALITAS</div>
+            <div class="kpi-value-wrap">
+              <span class="kpi-value">98.5%</span><span class="kpi-unit">Grade</span>
+              <div class="kpi-subunit">A/B</div>
+            </div>
+            <div class="kpi-meta gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:1px;">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <span>Standar Mutu Terjaga</span>
+            </div>
+          </div>
+          <div class="kpi-icon-box bg-amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table Section -->
+      <section class="table-card">
+        <!-- Filter & Action Toolbar -->
+        <div class="toolbar">
+          <div class="filter-group">
+            <div class="filter-row">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Cari nama komoditas atau lokasi gudang..." />
+              </div>
+
+              <select class="select-control">
+                <option>Semua Komoditas</option>
+              </select>
+            </div>
+
+            <div>
+              <select class="select-control select-warehouse">
+                <option>Semua Gudang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <button type="button" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Tambah Stok Baru</span>
+            </button>
+
+            <button type="button" class="btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Ekspor Laporan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>KOMODITAS</th>
+                <th>LOKASI<br/>GUDANG</th>
+                <th>KATEGORI</th>
+                <th>JUMLAH<br/>STOK</th>
+                <th>PERGERAKAN<br/>(MASUK/KELUAR)</th>
+                <th>KUALITAS</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Row 1 -->
+              <tr>
+                <td>
+                  <div class="commodity-cell">
+                    <div class="commodity-icon icon-green">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/>
+                        <circle cx="12" cy="9" r="2.5"/>
+                      </svg>
+                    </div>
+                    <span class="commodity-name">Padi Ciherang Super</span>
+                  </div>
+                </td>
+                <td class="warehouse-text">
+                  Gudang Pusat<br/>(Karawang)
+                </td>
+                <td>
+                  <span class="badge-category">Pangan<br/>Utama</span>
+                </td>
+                <td class="stock-amount">
+                  45,200<br/>Ton
+                </td>
+                <td class="movement-cell">
+                  <span class="move-in">↑+500</span><span class="move-sep">/</span><span class="move-out">↓-120</span>
+                </td>
+                <td>
+                  <span class="badge-grade-a">Grade<br/>A</span>
+                </td>
+                <td class="action-cell">
+                  <div class="action-icons">
+                    <button type="button" class="row-btn edit" title="Edit">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="row-btn delete" title="Hapus">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr>
+                <td>
+                  <div class="commodity-cell">
+                    <div class="commodity-icon icon-yellow">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20"/>
+                        <path d="M8 6l4 4 4-4"/>
+                        <path d="M8 12l4 4 4-4"/>
+                      </svg>
+                    </div>
+                    <span class="commodity-name">Jagung Hibrida Bisi-<br/>18</span>
+                  </div>
+                </td>
+                <td class="warehouse-text">
+                  Cabang<br/>Nganjuk
+                </td>
+                <td>
+                  <span class="badge-category">Pakan &amp;<br/>Industri</span>
+                </td>
+                <td class="stock-amount">
+                  32,100<br/>Ton
+                </td>
+                <td class="movement-cell">
+                  <span class="move-in">↑+1,200</span><span class="move-sep">/</span><span class="move-out">↓-450</span>
+                </td>
+                <td>
+                  <span class="badge-grade-a">Grade<br/>A</span>
+                </td>
+                <td class="action-cell">
+                  <div class="action-icons">
+                    <button type="button" class="row-btn edit" title="Edit">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="row-btn delete" title="Hapus">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr>
+                <td>
+                  <div class="commodity-cell">
+                    <div class="commodity-icon icon-orange">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="12" rx="7" ry="5" transform="rotate(-35 12 12)"/>
+                        <path d="M9 15c2-2 4-4 6-6"/>
+                      </svg>
+                    </div>
+                    <span class="commodity-name">Kedelai Hitam<br/>Detam 1</span>
+                  </div>
+                </td>
+                <td class="warehouse-text">
+                  Cabang<br/>Subang
+                </td>
+                <td>
+                  <span class="badge-category">Palawija</span>
+                </td>
+                <td class="stock-amount">
+                  18,400<br/>Ton
+                </td>
+                <td class="movement-cell">
+                  <span class="move-in">↑+200</span><span class="move-sep">/</span><span class="move-out">↓-80</span>
+                </td>
+                <td>
+                  <span class="badge-grade-b">Grade<br/>B</span>
+                </td>
+                <td class="action-cell">
+                  <div class="action-icons">
+                    <button type="button" class="row-btn edit" title="Edit">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="row-btn delete" title="Hapus">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr>
+                <td>
+                  <div class="commodity-cell">
+                    <div class="commodity-icon icon-green">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 20h10"/>
+                        <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+                        <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+                        <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+                      </svg>
+                    </div>
+                    <span class="commodity-name">Pupuk Organik<br/>Granule DombaSubur</span>
+                  </div>
+                </td>
+                <td class="warehouse-text">
+                  Cabang<br/>Lampung
+                </td>
+                <td>
+                  <span class="badge-category">Sarana<br/>Produksi</span>
+                </td>
+                <td class="stock-amount">
+                  46,800<br/>Pcs
+                </td>
+                <td class="movement-cell">
+                  <span class="move-in">↑+2,500</span><span class="move-sep">/</span><span class="move-out">↓-900</span>
+                </td>
+                <td>
+                  <span class="badge-grade-a">Grade<br/>A</span>
+                </td>
+                <td class="action-cell">
+                  <div class="action-icons">
+                    <button type="button" class="row-btn edit" title="Edit">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="row-btn delete" title="Hapus">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="pagination-footer">
+          <div class="pagination-info">Menampilkan 1–4 dari 24 total data inventaris</div>
+
+          <div class="pagination-controls">
+            <button type="button" class="page-btn disabled">Sebelumnya</button>
+            <button type="button" class="page-btn num active">1</button>
+            <button type="button" class="page-btn num">2</button>
+            <button type="button" class="page-btn num">3</button>
+            <button type="button" class="page-btn">Selanjutnya</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
